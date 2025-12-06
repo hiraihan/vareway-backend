@@ -1,0 +1,29 @@
+# --- Python Bytecode (Sangat Penting berdasarkan gambar) ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Environment & Variables (Keamanan) ---
+# Jangan pernah upload file yang berisi password/API Key
+.env
+.env.local
+.env.*.local
+
+# --- Virtual Environments (Jika nanti kamu membuatnya) ---
+venv/
+.venv/
+env/
+ENV/
+
+# --- IDE / Editor Settings (Agar settingan personalmu tidak terupload) ---
+.vscode/
+.idea/
+*.swp
+
+# --- OS Specific Files ---
+.DS_Store
+Thumbs.db
+
+# --- Docker (Opsional) ---
+# Biasanya docker-compose.yml diupload, tapi jika ada override lokal:
+docker-compose.override.yml
