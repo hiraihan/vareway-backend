@@ -13,15 +13,22 @@ services:
       - "5432:5432"
     volumes:
       - db_data:/var/lib/postgresql/data
+    # Tambahkan bagian healthcheck ini:
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d vareway_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   api:
     build: .
     container_name: vareway-api
     restart: unless-stopped
+    # Ubah bagian depends_on menjadi format panjang:
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     environment:
-      # URL koneksi ke PostgreSQL di dalam network Docker
       DATABASE_URL: postgresql+psycopg2://user:password@db:5432/vareway_db
       JWT_SECRET_KEY: "supersecretkeyubahsendiri"
       JWT_ALGORITHM: "HS256"
